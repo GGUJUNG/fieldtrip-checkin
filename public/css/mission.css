@@ -1,0 +1,203 @@
+/* Independence Hall mission — digital worksheet */
+
+.mission-kicker {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.mission-progress {
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.mission-progress__label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+.mission-progress__bar {
+  height: 6px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mission-progress__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* Exhibit list — numbered rows */
+.exhibit-card {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  padding-left: 40px !important;
+}
+.exhibit-card::before {
+  content: attr(data-num);
+  position: absolute;
+  left: 4px;
+  top: 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.exhibit-card--done .exhibit-card__state { color: var(--ok); }
+.exhibit-card--active .exhibit-card__state { color: var(--warn); }
+
+.mission-card__status--done { color: var(--ok); }
+.mission-card__status--active { color: var(--warn); }
+
+/* Mission play — worksheet page */
+.mission-sheet-head {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.mission-sheet-head__line {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.mission-sheet-head__step {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.mission-dots { display: none; }
+
+.mission-done-list {
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.mission-done-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: #fff;
+}
+.mission-done-row:last-child { border-bottom: 0; }
+.mission-done-row--todo { color: var(--muted); }
+
+.mission-play {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 0 0;
+}
+.mission-play h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.mission-play__prompt {
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  margin: 0 0 18px;
+}
+
+.mission-answer-input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.mission-feedback {
+  font-weight: 600;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--line-strong);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  background: var(--bg);
+}
+.mission-feedback--bad {
+  border-left-color: var(--danger);
+  color: var(--danger);
+}
+.mission-feedback--ok {
+  border-left-color: var(--ok);
+  color: var(--ok);
+}
+
+.mission-photo-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.mission-complete-card {
+  padding: 20px 0;
+  border-top: 2px solid var(--ink);
+  text-align: left;
+}
+.mission-complete-card h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 8px 0 12px;
+  line-height: 1.4;
+}
+.mission-complete-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.mission-complete-card li {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.mission-complete-card li:last-child { border-bottom: 0; }
+
+/* Everland hint */
+.everland-hint-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.everland-hint-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  cursor: zoom-in;
+}
+.everland-hint-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  vertical-align: top;
+}

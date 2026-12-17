@@ -1,0 +1,52 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function isJpeg() {
+      return request.resource.contentType == 'image/jpeg';
+    }
+
+    function isMissionImage() {
+      return request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp']
+        && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Check-in photos — students upload only; admins get/list/delete.
+    match /checkin-photos/{fileName} {
+      allow get, list: if isAdmin();
+      allow create, update: if isJpeg()
+        && request.resource.size < 4 * 1024 * 1024
+        && fileName.matches('^[A-Za-z0-9_\\-]+\\.jpg$');
+      allow delete: if isAdmin();
+    }
+
+    // Admin list/get for any nested mission photo path.
+    match /mission-photos/{allPaths=**} {
+      allow get, list: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Independence Hall mission photos — student create only.
+    match /mission-photos/{groupId}/{missionId}/{fileName} {
+      allow create, update: if isMissionImage()
+        && groupId.matches('^[A-Za-z0-9_\\-]+$')
+        && missionId.matches('^mission-[2-5]-[1-4]$')
+        && fileName.matches('^[A-Za-z0-9_\\-]+\\.jpg$');
+    }
+
+    // Everland mission photos — student create only.
+    match /mission-photos/everland/{groupId}/{missionId}/{fileName} {
+      allow create, update: if isMissionImage()
+        && groupId.matches('^[A-Za-z0-9_\\-]+$')
+        && missionId.matches('^everland-day[12]-meeting$')
+        && fileName.matches('^[A-Za-z0-9_\\-]+\\.jpg$');
+    }
+  }
+}

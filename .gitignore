@@ -1,0 +1,15 @@
+node_modules/
+.firebase/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local credentials and deployment cache
+public/js/firebase-config.js
+auth-users.json
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+nul

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f3a5f" />
+  <link rel="icon" href="/icons/app/favicon-32.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/app/apple-touch-icon.png" />
+  <title>사동초 수학여행</title>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" />
+  <link rel="stylesheet" href="/css/common.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div class="home-top">
+      <button type="button" class="btn teacher-login-btn" id="btnTeacherLogin">선생님 로그인</button>
+    </div>
+    <div id="app">
+      <div class="loading-state">반 목록을 불러오는 중...</div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="teacherLogin" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="teacherLoginTitle">
+      <div class="modal__head" id="teacherLoginTitle">선생님 로그인</div>
+      <form id="teacherLoginForm">
+        <div class="modal__body">
+          <div class="field">
+            <label for="password">비밀번호</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <p id="loginError" style="color:var(--danger);min-height:1.2em;margin:0"></p>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" id="btnLoginClose">취소</button>
+          <button class="btn btn--primary" type="submit">로그인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/student/home.js"></script>
+</body>
+</html>

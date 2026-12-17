@@ -1,0 +1,80 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ]
+    }
+  ],
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      { "source": "/favicon.ico", "destination": "/icons/app/favicon-32.png" },
+      { "source": "/groups", "destination": "/groups/index.html" },
+      { "source": "/groups/", "destination": "/groups/index.html" },
+      { "source": "/group", "destination": "/group/index.html" },
+      { "source": "/group/", "destination": "/group/index.html" },
+      { "source": "/checkin", "destination": "/checkin/index.html" },
+      { "source": "/checkin/", "destination": "/checkin/index.html" },
+      { "source": "/checkin/form", "destination": "/checkin/form/index.html" },
+      { "source": "/checkin/form/", "destination": "/checkin/form/index.html" },
+      { "source": "/checkin/complete", "destination": "/checkin/complete/index.html" },
+      { "source": "/checkin/complete/", "destination": "/checkin/complete/index.html" },
+      { "source": "/mission", "destination": "/mission/index.html" },
+      { "source": "/mission/", "destination": "/mission/index.html" },
+      { "source": "/mission/independence", "destination": "/mission/independence/index.html" },
+      { "source": "/mission/independence/", "destination": "/mission/independence/index.html" },
+      { "source": "/mission/independence/exhibit", "destination": "/mission/independence/exhibit/index.html" },
+      { "source": "/mission/independence/exhibit/", "destination": "/mission/independence/exhibit/index.html" },
+      { "source": "/mission/everland", "destination": "/mission/everland/index.html" },
+      { "source": "/mission/everland/", "destination": "/mission/everland/index.html" },
+      { "source": "/mission/everland/play", "destination": "/mission/everland/play/index.html" },
+      { "source": "/mission/everland/play/", "destination": "/mission/everland/play/index.html" },
+      { "source": "/admin", "destination": "/admin/index.html" },
+      { "source": "/admin/", "destination": "/admin/index.html" },
+      { "source": "/admin/dashboard", "destination": "/admin/dashboard/index.html" },
+      { "source": "/admin/dashboard/", "destination": "/admin/dashboard/index.html" },
+      { "source": "/admin/classes", "destination": "/admin/classes/index.html" },
+      { "source": "/admin/classes/", "destination": "/admin/classes/index.html" },
+      { "source": "/admin/schedules", "destination": "/admin/schedules/index.html" },
+      { "source": "/admin/schedules/", "destination": "/admin/schedules/index.html" },
+      { "source": "/admin/history", "destination": "/admin/history/index.html" },
+      { "source": "/admin/history/", "destination": "/admin/history/index.html" },
+      { "source": "/admin/missions", "destination": "/admin/missions/index.html" },
+      { "source": "/admin/missions/", "destination": "/admin/missions/index.html" }
+    ],
+    "headers": [
+      {
+        "source": "/icons/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=600, stale-while-revalidate=86400"
+          }
+        ]
+      }
+    ]
+  }
+}

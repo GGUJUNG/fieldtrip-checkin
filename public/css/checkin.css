@@ -1,0 +1,149 @@
+/* Check-in form — survey / worksheet layout */
+
+.form-sheet { margin-top: 8px; }
+
+.form-section {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.form-section:last-of-type { border-bottom: 0; }
+.form-section__title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.form-section__title .req { color: var(--danger); }
+
+.student-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.student-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  min-height: 48px;
+  cursor: pointer;
+}
+.student-item:last-child { border-bottom: 0; }
+.student-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.status-choices {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.status-choice {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 14px 14px 14px 36px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  min-height: 56px;
+  position: relative;
+}
+.status-choice:last-child { border-bottom: 0; }
+.status-choice::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+}
+.status-choice.is-selected {
+  background: rgba(31, 58, 95, 0.05);
+}
+.status-choice.is-selected::before {
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.status-choice strong {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.status-choice span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+.status-choice--danger.is-selected { background: rgba(159, 47, 47, 0.04); }
+.status-choice--danger.is-selected::before { border-color: var(--danger); background: var(--danger); }
+.status-choice--warn.is-selected { background: rgba(138, 109, 29, 0.04); }
+.status-choice--warn.is-selected::before { border-color: var(--warn); background: var(--warn); }
+
+.photo-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: #fff;
+  text-align: left;
+}
+.photo-box img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+}
+.photo-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.form-error {
+  color: var(--danger);
+  min-height: 1.3em;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 8px 0;
+}
+
+.complete-wrap {
+  padding: 24px 0;
+  border-top: 2px solid var(--ink);
+}
+.complete-wrap .page-title { margin-bottom: 8px; }
+.complete-wrap .complete-meta {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 8px 0;
+}
+.complete-wrap .complete-note {
+  font-size: 0.95rem;
+  margin: 12px 0 4px;
+  line-height: 1.5;
+}
+
+.checkin-hero { margin-bottom: 16px; }
+.checkin-hero__class { font-size: 1rem; font-weight: 700; color: var(--primary); }
+.checkin-hero__title { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }

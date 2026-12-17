@@ -1,0 +1,131 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isCheckinStatus(v) {
+      return v in ['normal', 'caution', 'help'];
+    }
+
+    function isShortId(v) {
+      return v is string && v.size() > 0 && v.size() <= 128;
+    }
+
+    function isShortName(v) {
+      return v is string && v.size() <= 80;
+    }
+
+    function validCheckinWrite() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'classId', 'className', 'groupId', 'groupName',
+          'scheduleId', 'scheduleName',
+          'presentStudentIds', 'absentStudentIds',
+          'presentStudents', 'absentStudents',
+          'status', 'note', 'photoUrl', 'photoPath',
+          'submittedAt', 'createdAt', 'updatedAt'
+        ])
+        && d.keys().hasAll([
+          'classId', 'className', 'groupId', 'groupName',
+          'scheduleId', 'scheduleName',
+          'presentStudentIds', 'absentStudentIds',
+          'presentStudents', 'absentStudents',
+          'status', 'note', 'photoUrl', 'photoPath',
+          'submittedAt', 'createdAt', 'updatedAt'
+        ])
+        && isShortId(d.classId)
+        && isShortId(d.groupId)
+        && isShortId(d.scheduleId)
+        && isShortName(d.className)
+        && isShortName(d.groupName)
+        && isShortName(d.scheduleName)
+        && isCheckinStatus(d.status)
+        && d.presentStudentIds is list && d.presentStudentIds.size() <= 40
+        && d.absentStudentIds is list && d.absentStudentIds.size() <= 40
+        && d.presentStudents is list && d.presentStudents.size() <= 40
+        && d.absentStudents is list && d.absentStudents.size() <= 40
+        && d.note is string && d.note.size() <= 500
+        && d.photoUrl is string && d.photoUrl.size() <= 2048
+        && d.photoPath is string
+        && d.photoPath.size() <= 200
+        && d.photoPath.matches('checkin-photos/[A-Za-z0-9_\\-]+\\.jpg')
+        && d.submittedAt is timestamp
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp
+        && exists(/databases/$(database)/documents/classes/$(d.classId))
+        && exists(/databases/$(database)/documents/groups/$(d.groupId))
+        && exists(/databases/$(database)/documents/checkinSchedules/$(d.scheduleId))
+        && get(/databases/$(database)/documents/groups/$(d.groupId)).data.classId == d.classId;
+    }
+
+    match /adminUsers/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Students (unauthenticated) may read roster/schedule data for the new
+    // class → group → hub flow. They cannot read check-in submissions.
+    match /classes/{classId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /groups/{groupId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /students/{studentId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Legacy denormalized lookup. No longer used by the student UI.
+    match /groupAccess/{code} {
+      allow read, write: if isAdmin();
+    }
+
+    match /checkinSchedules/{scheduleId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /checkins/{checkinId} {
+      allow read: if isAdmin();
+      allow create: if validCheckinWrite()
+        && checkinId == request.resource.data.scheduleId + '_' + request.resource.data.groupId;
+      allow update: if validCheckinWrite()
+        && checkinId == request.resource.data.scheduleId + '_' + request.resource.data.groupId
+        && request.resource.data.groupId == resource.data.groupId
+        && request.resource.data.scheduleId == resource.data.scheduleId;
+      allow delete: if isAdmin();
+    }
+
+    // Independence Hall mission: students may read their group's progress
+    // (completion ids only). They cannot list all groups, and they cannot
+    // read or write actual answers/photos in missionSubmissions.
+    match /missionProgress/{groupId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /everlandProgress/{groupId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /missionSubmissions/{submissionId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

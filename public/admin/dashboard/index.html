@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="/icons/app/favicon-32.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/app/apple-touch-icon.png" />
+  <title>사동초 수학여행</title>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <main class="app-shell app-shell--wide admin-layout">
+    <aside id="adminNav"></aside>
+    <section>
+      <div class="class-block__head">
+        <div>
+          <h1 class="page-title">수학여행 현황</h1>
+          <p class="page-sub" id="activeScheduleLabel">정보를 불러오는 중...</p>
+        </div>
+        <button type="button" class="btn btn--primary" id="btnDownloadPhotos">사진 전체 다운로드</button>
+      </div>
+      <div class="chip-row admin-dashboard-filters" id="classFilters" style="margin-bottom:14px"></div>
+      <div class="summary-grid admin-dashboard-summary" id="summary"></div>
+      <div id="scheduleSelectWrap" class="field admin-dashboard-schedule" style="max-width:360px"></div>
+      <div id="board" class="card-grid" style="margin-top:8px">
+        <div class="loading-state">정보를 불러오는 중...</div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin/dashboard.js"></script>
+</body>
+</html>

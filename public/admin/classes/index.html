@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="/icons/app/favicon-32.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/app/apple-touch-icon.png" />
+  <title>사동초 수학여행</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <main class="app-shell app-shell--wide admin-layout">
+    <aside id="adminNav"></aside>
+    <section>
+      <div class="class-block__head">
+        <div>
+          <h1 class="page-title">반 · 조 · 학생 관리</h1>
+          <p class="page-sub">반과 조, 학생 명단을 자유롭게 구성하세요.</p>
+        </div>
+        <button type="button" class="btn btn--primary" id="btnAddClass">+ 반 추가</button>
+      </div>
+      <div id="classList"><div class="loading-state">정보를 불러오는 중...</div></div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin/classes.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="/icons/app/favicon-32.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/app/apple-touch-icon.png" />
+  <title>사동초 수학여행</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <main class="app-shell app-shell--wide admin-layout">
+    <aside id="adminNav"></aside>
+    <section>
+      <div class="class-block__head">
+        <div>
+          <h1 class="page-title">체크인 기록</h1>
+          <p class="page-sub">전체 제출 기록을 검색하고 관리합니다.</p>
+        </div>
+        <div class="chip-row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">
+          <button type="button" class="btn btn--primary" id="btnDownloadPhotos">사진 전체 다운로드</button>
+          <button type="button" class="btn btn--danger" id="btnWipeAll">체크인 기록 전체 삭제</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="chip-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+          <div class="field" style="margin:0">
+            <label for="fDate">날짜</label>
+            <input id="fDate" type="date" />
+          </div>
+          <div class="field" style="margin:0">
+            <label for="fClass">반</label>
+            <select id="fClass"><option value="">전체</option></select>
+          </div>
+          <div class="field" style="margin:0">
+            <label for="fGroup">조</label>
+            <select id="fGroup"><option value="">전체</option></select>
+          </div>
+          <div class="field" style="margin:0">
+            <label for="fSchedule">체크인 시간</label>
+            <select id="fSchedule"><option value="">전체</option></select>
+          </div>
+          <div class="field" style="margin:0">
+            <label for="fStatus">상태</label>
+            <select id="fStatus">
+              <option value="">전체</option>
+              <option value="normal">정상</option>
+              <option value="caution">확인 필요</option>
+              <option value="help">도움 필요</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="historyList"><div class="loading-state">정보를 불러오는 중...</div></div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="/icons/app/favicon-32.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/app/apple-touch-icon.png" />
+  <title>사동초 수학여행</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <a href="/" class="back-link">← 반 선택으로</a>
+    <div class="card login-card" id="loginCard">
+      <h1 class="page-title">선생님 로그인</h1>
+      <form id="loginForm">
+        <div class="field">
+          <label for="password">비밀번호</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <p id="loginError" class="muted" style="color:var(--danger);min-height:1.2em"></p>
+        <button class="btn btn--primary btn--block btn--lg" type="submit">로그인</button>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="/js/admin/login.js"></script>
+</body>
+</html>
